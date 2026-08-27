@@ -379,6 +379,42 @@ def home():
         "home.html"
     )
 
+def upload_to_blob(filepath, filename):
+
+    if not IS_VERCEL:
+        return None
+
+    try:
+
+        from vercel.blob import BlobClient
+
+        client = BlobClient()
+
+        with open(filepath, "rb") as f:
+            file_bytes = f.read()
+
+        blob = client.put(
+            f"uploads/{filename}",
+            file_bytes,
+            access="public",
+            add_random_suffix=True
+        )
+
+        print(
+            "BLOB UPLOAD BERHASIL:",
+            blob.url
+        )
+
+        return blob.url
+
+    except Exception as error:
+
+        print(
+            "BLOB UPLOAD ERROR:",
+            error
+        )
+
+        return None
 
 # ============================================================
 # DETEKSI
@@ -489,7 +525,12 @@ def deteksi():
     try:
 
         prediction, confidence = predict_image(
-            filepath
+            filepath,
+        )
+        
+        image_url = upload_to_blob(
+            filepath,
+            filename
         )
 
     except Exception as error:
@@ -527,18 +568,17 @@ def deteksi():
             (
                 id_kelas,
                 nama_gambar,
-                confidence
+                confidence,
+                image_url
             )
             VALUES
-            (%s, %s, %s)
+            (%s, %s, %s, %s)
             """,
             (
                 id_kelas,
                 filename,
-                round(
-                    confidence,
-                    2
-                )
+                round(confidence,2),
+                image_url
             )
         )
 
@@ -597,6 +637,7 @@ def riwayat():
             SELECT
                 p.id_prediksi,
                 p.nama_gambar,
+                p.image_url,
                 p.confidence,
                 p.tanggal_prediksi,
                 k.nama_kelas
