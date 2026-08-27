@@ -32,11 +32,11 @@
             object-fit: cover;
         }
 
-        .result-center {
+        .-center {
             text-align: center;
         }
 
-        .result-check {
+        .-check {
             width: 70px;
             height: 70px;
             margin: 0 auto 18px;
@@ -53,7 +53,7 @@
             font-size: 34px;
         }
 
-        .result-label {
+        .-label {
             display: block;
 
             margin-bottom: 8px;
@@ -64,7 +64,7 @@
             color: #b15d54;
         }
 
-        .result-disease {
+        .-disease {
             margin: 0;
 
             font-size: 31px;
@@ -72,7 +72,7 @@
             color: #7c302e;
         }
 
-        .result-description {
+        .-description {
             margin: 10px auto 24px;
 
             max-width: 360px;
@@ -191,12 +191,12 @@
             text-align: left;
         }
 
-        .result-actions {
+        .-actions {
             margin-top: 22px;
             padding-bottom: 25px;
         }
 
-        .result-actions a {
+        .-actions a {
             box-sizing: border-box;
 
             display: block;
@@ -207,7 +207,7 @@
             text-decoration: none;
         }
 
-        .result-actions .secondary-button {
+        .-actions .secondary-button {
             margin-top: 12px;
         }
 
@@ -252,15 +252,22 @@
 
         {% if filename %}
 
-        <div class="result-image-box">
-
-            <img
-                src="{{ url_for('static', filename='uploads/' + filename) }}"
-                alt="Citra kulit yang diperiksa"
-            >
-
+        <div class="-image-box">
+        
+            {% if image_url %}
+                <img
+                    src="{{ image_url }}"
+                    alt="Citra kulit yang diperiksa"
+                >
+            {% else %}
+                <img
+                    src="{{ url_for('static', filename='uploads/' + filename) }}"
+                    alt="Citra kulit yang diperiksa"
+                >
+            {% endif %}
+        
         </div>
-
+        
         {% endif %}
 
 
