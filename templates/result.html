@@ -1,3 +1,4 @@
+```html
 <!doctype html>
 <html lang="id">
 
@@ -27,16 +28,16 @@
 
         .result-image-box img {
             width: 100%;
-            max-height: 330px;
+            height: 260px;
             display: block;
             object-fit: cover;
         }
 
-        .-center {
+        .result-center {
             text-align: center;
         }
 
-        .-check {
+        .result-check {
             width: 70px;
             height: 70px;
             margin: 0 auto 18px;
@@ -53,9 +54,8 @@
             font-size: 34px;
         }
 
-        .-label {
+        .result-label {
             display: block;
-
             margin-bottom: 8px;
 
             font-size: 11px;
@@ -64,7 +64,7 @@
             color: #b15d54;
         }
 
-        .-disease {
+        .result-disease {
             margin: 0;
 
             font-size: 31px;
@@ -72,7 +72,7 @@
             color: #7c302e;
         }
 
-        .-description {
+        .result-description {
             margin: 10px auto 24px;
 
             max-width: 360px;
@@ -191,12 +191,12 @@
             text-align: left;
         }
 
-        .-actions {
+        .result-actions {
             margin-top: 22px;
             padding-bottom: 25px;
         }
 
-        .-actions a {
+        .result-actions a {
             box-sizing: border-box;
 
             display: block;
@@ -207,7 +207,7 @@
             text-decoration: none;
         }
 
-        .-actions .secondary-button {
+        .result-actions .secondary-button {
             margin-top: 12px;
         }
 
@@ -252,8 +252,8 @@
 
         {% if filename %}
 
-        <div class="-image-box">
-        
+        <div class="result-image-box">
+
             {% if image_url %}
                 <img
                     src="{{ image_url }}"
@@ -265,9 +265,9 @@
                     alt="Citra kulit yang diperiksa"
                 >
             {% endif %}
-        
+
         </div>
-        
+
         {% endif %}
 
 
@@ -290,11 +290,6 @@
             <h1 class="result-disease">
                 {{ prediction }}
             </h1>
-
-
-            <!-- ======================================
-                 DESKRIPSI HASIL
-            ======================================= -->
 
 
             {% if prediction == "Measles" %}
@@ -337,11 +332,6 @@
         </div>
 
 
-        <!-- ======================================
-             CONFIDENCE
-        ======================================= -->
-
-
         <div class="confidence-box">
 
             <span>
@@ -353,11 +343,6 @@
             </strong>
 
         </div>
-
-
-        <!-- ======================================
-             MEASLES
-        ======================================= -->
 
 
         {% if prediction == "Measles" %}
@@ -420,11 +405,6 @@
         </div>
 
 
-        <!-- ======================================
-             CHICKENPOX
-        ======================================= -->
-
-
         {% elif prediction == "Chickenpox" %}
 
 
@@ -482,11 +462,6 @@
             </ul>
 
         </div>
-
-
-        <!-- ======================================
-             MONKEYPOX
-        ======================================= -->
 
 
         {% elif prediction == "Monkeypox" %}
@@ -550,11 +525,6 @@
         </div>
 
 
-        <!-- ======================================
-             DERMATITIS
-        ======================================= -->
-
-
         {% elif prediction == "Dermatitis Eksim" %}
 
 
@@ -614,11 +584,6 @@
 
 
         {% endif %}
-
-
-        <!-- ======================================
-             PERINGATAN
-        ======================================= -->
 
 
         <div class="warning-box">
@@ -718,3 +683,4 @@
 </body>
 
 </html>
+```
