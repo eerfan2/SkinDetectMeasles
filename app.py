@@ -606,15 +606,13 @@ def deteksi():
     # ========================================================
 
     return render_template(
-        "result.html",
-        filename=filename,
-        prediction=prediction,
-        confidence=round(
-            confidence,
-            2
-        ),
-        model_ready=True
-    )
+    "result.html",
+    filename=filename,
+    image_url=image_url,
+    prediction=prediction,
+    confidence=round(confidence, 2),
+    model_ready=True
+)
 
 
 # ============================================================
