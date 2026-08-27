@@ -206,11 +206,17 @@
             <div class="history-card">
 
 
-                <img
-                    src="{{ url_for('static', filename='uploads/' + item.nama_gambar) }}"
-                    class="history-image"
-                    alt="Citra kulit"
-                >
+                {% if item.image_url %}
+                    <img
+                        src="{{ item.image_url }}"
+                        alt="Citra kulit"
+                    >
+                {% else %}
+                    <img
+                        src="{{ url_for('uploaded_file', filename=item.nama_gambar) }}"
+                        alt="Citra kulit"
+                    >
+                {% endif %}
 
 
                 <div class="history-info">
