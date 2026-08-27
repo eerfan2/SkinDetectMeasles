@@ -4,3 +4,4 @@ mysql-connector-python
 numpy
 Pillow
 ai-edge-litert==2.2.0
+vercel
